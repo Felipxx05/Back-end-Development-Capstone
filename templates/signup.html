@@ -3,13 +3,16 @@
 
     <div class="container col-md-6">
     <h1>Sign Up</h1>
+    {% if error_user %}
+        <span>{{ error_user }}</span>
+    {% endif %}
+    {% if error_passw %}
+        <span>{{ error_passw }}</span>
+    {% endif %}
     <form method="post">
           {% csrf_token %}
         {{ form.as_p }}
       <input type="submit" class="btn btn-primary mt-3"></input>
-        {% if message %}
-            <span>{{ message }}</span>
-        {% endif %}
     </form>
     </div>
 
